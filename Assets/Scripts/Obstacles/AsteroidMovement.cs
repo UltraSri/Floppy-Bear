@@ -2,27 +2,16 @@ using UnityEngine;
 
 public class AsteroidMovement : MonoBehaviour
 {
-    [SerializeField] private float speed = 4f;
+   [SerializeField] private float speed = 4f;
+   [SerializeField] private float destroyX = -15f;
 
-    private Rigidbody2D rb;
-    private Camera mainCamera;
-
-    private void Awake()
+    private void Update()
     {
-        rb = GetComponent<Rigidbody2D>();
-        mainCamera = Camera.main;
-    }
+       transform.position += Vector3.left * speed * Time.deltaTime;
 
-    private void FixedUpdate()
-    {
-        rb.MovePosition(rb.position + Vector2.left * speed * Time.fixedDeltaTime);
-
-        float cameraLeftEdge = mainCamera.transform.position.x
-         - mainCamera.orthographicSize * mainCamera.aspect;
-
-         if(rb.position.x < cameraLeftEdge - 3f)
+       if(transform.position.x < destroyX)
         {
-            Destroy(gameObject);
+            Destroy(this.gameObject);
         }
     }
 }
