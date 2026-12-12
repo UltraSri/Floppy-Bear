@@ -5,15 +5,22 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float flapSpeed = 7f;
+    private EnergyManager energyManager;
     private Rigidbody2D body;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+        energyManager = FindAnyObjectByType<EnergyManager>();
     }
 
     private void Update()
     {
+        if (energyManager == null || !energyManager.HasEnergy())
+        {
+            return;
+        }
+        
         bool flapPressed =
         (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) ||
         (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) ||
