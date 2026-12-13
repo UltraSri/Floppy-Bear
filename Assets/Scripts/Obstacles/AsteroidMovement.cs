@@ -5,9 +5,12 @@ public class AsteroidMovement : MonoBehaviour
    [SerializeField] private float speed = 4f;
    [SerializeField] private float destroyX = -15f;
    [SerializeField] private int damagePerHit = 1;
+   [SerializeField] private DifficultyManager difficultyManager;
 
     private void Update()
     {
+        float currentSpeed = speed * difficultyManager.SpeedMultiplier;
+
         transform.position += Vector3.left * speed * Time.deltaTime;
 
         if(transform.position.x < destroyX)
@@ -31,5 +34,10 @@ public class AsteroidMovement : MonoBehaviour
         }
 
         playerHealth.TakeDamage(damagePerHit);
+    }
+
+    public void SetDifficultyManager(DifficultyManager manager)
+    {
+        difficultyManager = manager;
     }
 }

@@ -52,6 +52,8 @@ public class AsteroidSpawner : MonoBehaviour
 
         Vector3 spawnPosition = new Vector3(spawnX, randomY, 0f);
 
-        Instantiate(asteroidPrefab, spawnPosition, Quaternion.identity);
+        GameObject asteroid = Instantiate(asteroidPrefab, spawnPosition, Quaternion.identity);
+        AsteroidMovement movement = asteroid.GetComponent<AsteroidMovement>();
+        movement.SetDifficultyManager(FindAnyObjectByType<DifficultyManager>());
     }
 }
