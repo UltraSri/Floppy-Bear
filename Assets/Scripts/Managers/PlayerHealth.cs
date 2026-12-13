@@ -3,8 +3,10 @@ using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
-    [SerializeField] private int maxHearts = 3;
-    [SerializeField] private Text heartDisplay;
+    [SerializeField, Range(1, 3)] private int maxHearts = 3;
+    [SerializeField] private Image heart1;
+    [SerializeField] private Image heart2;
+    [SerializeField] private Image heart3;
 
     private int currentHearts;
 
@@ -12,8 +14,9 @@ public class PlayerHealth : MonoBehaviour
 
     private void Awake()
     {
-        maxHearts = Mathf.Max(1, maxHearts);
+        maxHearts = Mathf.Clamp(maxHearts, 1, 3);
         currentHearts = maxHearts;
+        ValidateHeartImages();
         UpdateHeartDisplay();
     }
 
@@ -51,10 +54,36 @@ public class PlayerHealth : MonoBehaviour
 
     private void UpdateHeartDisplay()
     {
-        if (heartDisplay != null)
+        SetHeartVisible(heart1, currentHearts >= 1);
+        SetHeartVisible(heart2, currentHearts >= 2);
+        SetHeartVisible(heart3, currentHearts >= 3);
+    }
+
+    private void SetHeartVisible(Image heart, bool visible)
+    {
+        if (heart == null)
         {
-            heartDisplay.text = new string('\u2665', currentHearts)
-                + new string('\u2661', maxHearts - currentHearts);
+            return;
+        }
+
+        heart.gameObject.SetActive(visible);
+    }
+
+    private void ValidateHeartImages()
+    {
+        if (heart1 == null)
+        {
+            Debug.LogError("Assign the heart1 Image in the PlayerHealth Inspector.", this);
+        }
+
+        if (heart2 == null)
+        {
+            Debug.LogError("Assign the heart2 Image in the PlayerHealth Inspector.", this);
+        }
+
+        if (heart3 == null)
+        {
+            Debug.LogError("Assign the heart3 Image in the PlayerHealth Inspector.", this);
         }
     }
 }
