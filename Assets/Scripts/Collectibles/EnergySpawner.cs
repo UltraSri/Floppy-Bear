@@ -75,6 +75,7 @@ public class EnergySpawner : MonoBehaviour
         return;
 
         Instantiate(energyPrefab, spawnPosition, Quaternion.identity);
+
     }
 
     private bool IsValidSpawnPosition(Vector2 position)

@@ -172,3 +172,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AsteroidMovement
   speed: 4
   destroyX: -15
+  damagePerHit: 1
