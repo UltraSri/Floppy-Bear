@@ -6,17 +6,20 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float flapSpeed = 7f;
     private EnergyManager energyManager;
+    private PlayerHealth playerHealth;
     private Rigidbody2D body;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         energyManager = FindAnyObjectByType<EnergyManager>();
+        playerHealth = GetComponent<PlayerHealth>();
     }
 
     private void Update()
     {
-        if (energyManager == null || !energyManager.HasEnergy())
+        if (energyManager == null || !energyManager.HasEnergy()
+            || playerHealth == null || playerHealth.IsDead)
         {
             return;
         }

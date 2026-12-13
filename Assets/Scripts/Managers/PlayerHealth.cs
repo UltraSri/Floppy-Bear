@@ -35,21 +35,6 @@ public class PlayerHealth : MonoBehaviour
 
         currentHearts = Mathf.Max(0, currentHearts - amount);
         UpdateHeartDisplay();
-
-        if (!IsAlive)
-        {
-            PlayerMovement playerMovement = GetComponent<PlayerMovement>();
-            if (playerMovement != null)
-            {
-                playerMovement.enabled = false;
-            }
-
-            Rigidbody2D playerBody = GetComponent<Rigidbody2D>();
-            if (playerBody != null)
-            {
-                playerBody.simulated = false;
-            }
-        }
     }
 
     private void UpdateHeartDisplay()
@@ -86,4 +71,6 @@ public class PlayerHealth : MonoBehaviour
             Debug.LogError("Assign the heart3 Image in the PlayerHealth Inspector.", this);
         }
     }
+
+    public bool IsDead => currentHearts <= 0;
 }
