@@ -17,6 +17,12 @@ public class EnergyManager : MonoBehaviour
         currentEnergy = maxEnergy;
     }
 
+    public void AddEnergy(float amount)
+    {
+        currentEnergy += amount;
+        currentEnergy = Mathf.Clamp(currentEnergy, 0f, maxEnergy);
+    }
+    
     private void Update()
     {
         if(currentEnergy > 0f)

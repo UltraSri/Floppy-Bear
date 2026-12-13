@@ -7,11 +7,11 @@ public class AsteroidMovement : MonoBehaviour
 
     private void Update()
     {
-       transform.position += Vector3.left * speed * Time.deltaTime;
+        transform.position += Vector3.left * speed * Time.deltaTime;
 
-       if(transform.position.x < destroyX)
-        {
-            Destroy(this.gameObject);
-        }
+        if(transform.position.x < destroyX)
+         {
+             Destroy(this.gameObject);
+         }
     }
 }

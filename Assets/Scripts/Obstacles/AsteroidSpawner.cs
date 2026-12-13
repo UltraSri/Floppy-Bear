@@ -34,16 +34,6 @@ public class AsteroidSpawner : MonoBehaviour
         }
     }
 
-    private void OnDisable()
-    {
-        Debug.LogWarning("Spawner Component Disabled!");
-    }
-
-    private void OnDestroy()
-    {
-        Debug.LogError("Spawner Destroyed. Object: "+ gameObject.name);
-    }
-
     private void SpawnAsteroid()
     {
         float halfHieght = mainCamera.orthographicSize;
