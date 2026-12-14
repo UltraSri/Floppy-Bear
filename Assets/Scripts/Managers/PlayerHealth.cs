@@ -72,5 +72,14 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public void AddHeart(int amount)
+    {
+        if(amount<= 0 || !IsAlive) return;
+        
+        currentHearts = Mathf.Min(currentHearts + amount, maxHearts);
+        UpdateHeartDisplay();
+        Debug.Log("Hearts: " + currentHearts);
+    }
+
     public bool IsDead => currentHearts <= 0;
 }

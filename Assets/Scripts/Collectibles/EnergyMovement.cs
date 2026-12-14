@@ -11,7 +11,7 @@ public class EnergyMovement : MonoBehaviour
 
         if(transform.position.x < destroyX)
         {
-            Destroy(this.gameObject);
+            Destroy(gameObject);
         }
     }
 }
