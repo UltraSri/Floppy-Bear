@@ -173,3 +173,4 @@ MonoBehaviour:
   speed: 4
   destroyX: -15
   damagePerHit: 1
+  difficultyManager: {fileID: 0}

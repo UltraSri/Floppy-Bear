@@ -1,3 +1,4 @@
+using UnityEditor.Callbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,12 +9,17 @@ public class PlayerMovement : MonoBehaviour
     private EnergyManager energyManager;
     private PlayerHealth playerHealth;
     private Rigidbody2D body;
+    private Rigidbody2D rb;
+    private float startX;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         energyManager = FindAnyObjectByType<EnergyManager>();
         playerHealth = GetComponent<PlayerHealth>();
+
+        rb = GetComponent<Rigidbody2D>();
+        startX = rb.position.x;
     }
 
     private void Update()
@@ -33,5 +39,13 @@ public class PlayerMovement : MonoBehaviour
         {
             body.linearVelocity = new Vector2(body.linearVelocity.x, flapSpeed);
         }
+    }
+
+    private void FixedUpdate()
+    {
+        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        rb.angularVelocity = 0f;
+
+        rb.position = new Vector2(startX, rb.position.y);
     }
 }
