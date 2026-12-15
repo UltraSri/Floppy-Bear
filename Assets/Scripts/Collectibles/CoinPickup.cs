@@ -2,15 +2,17 @@ using UnityEngine;
 
 public class CoinPickup : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private int points = 50;
 
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        
+        if(!other.CompareTag("Player")) return;
+
+        if(ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.AddScore(points);
+        }
+
+        Destroy(gameObject);
     }
 }

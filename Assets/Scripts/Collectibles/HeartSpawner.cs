@@ -3,20 +3,22 @@ using UnityEngine;
 public class HeartSpawner : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private GameObject heartPrefab;
-    [SerializeField] private Camera mainCamera;
-    [SerializeField] private LayerMask asteroidLayer;
+   [SerializeField] private GameObject heartPrefab;
+   [SerializeField] private Camera mainCamera;
 
-    [Header("Spawning")]
-    [SerializeField] private float spawnInterval = 2f;
-    [SerializeField] private float spawnDistance = 2f;
-    [SerializeField] private float verticalPadding = 1f;
-    [SerializeField] private float checkRadius = 0.5f;
-    [SerializeField] private int maxSpawnAttempts = 10;
+   [Header("Spawning")]
+   [SerializeField] private float spawnInterval = 5f;
+   [SerializeField] private float spawnDistance = 2f;
+   [SerializeField] private float verticalPadding = 1f;
 
-    private float spawnTimer;
+   [Header("Spawn Collision")]
+   [SerializeField] private LayerMask asteroidLayer;
+   [SerializeField] private float checkRadius = 1.5f;
+   [SerializeField] private int maxSpawnAttempts = 20;
 
-    private void Awake()
+   private float spawnTimer;
+
+   private void Awake()
     {
         if(mainCamera == null)
         {
@@ -34,23 +36,23 @@ public class HeartSpawner : MonoBehaviour
         if(spawnTimer >= spawnInterval)
         {
             spawnTimer = 0f;
-            SpawnEnergy();
+            SpawnHeart();
         }
     }
 
-    private void SpawnEnergy()
+    private void SpawnHeart()
     {
-        float halfHeight = mainCamera.orthographicSize;
-        float halfWidth = halfHeight * mainCamera.aspect;
+        float halfHieght = mainCamera.orthographicSize;
+        float halfWidth = halfHieght * mainCamera.aspect;
 
-        float spawnX = mainCamera.transform.position.x 
-        + halfWidth + spawnDistance;
+        float spawnX = mainCamera.transform.position.x
+         + halfWidth + spawnDistance;
 
         float minimumY = mainCamera.transform.position.y 
-        + halfHeight - verticalPadding;
+        - halfHieght + verticalPadding;
 
         float maximumY = mainCamera.transform.position.y 
-        + halfHeight - verticalPadding;
+        + halfHieght - verticalPadding;
 
         Vector2 spawnPosition = Vector2.zero;
 
