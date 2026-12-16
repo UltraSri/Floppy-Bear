@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AsteroidSpawner
   asteroidPrefab: {fileID: 6216714962336322113, guid: 4e8e3cd10d27a6743abf1210eb13f09b, type: 3}
   mainCamera: {fileID: 740271766}
-  spawnInterval: 2
+  spawnInterval: 1
   spawnDistance: 2
   verticalPadding: 0.7
 --- !u!4 &663291681
@@ -160,6 +160,60 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 663291679}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &679965155
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 679965157}
+  - component: {fileID: 679965156}
+  m_Layer: 0
+  m_Name: MysteryBoxSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &679965156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 679965155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 508072377ee3ffb4c9730d3c81cd1b93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MysteryBoxSpawner
+  mysteryBoxPrefab: {fileID: 6098778023899223253, guid: 6192f1108a3e23c4b92bb1de0e6ce728, type: 3}
+  mainCamera: {fileID: 740271766}
+  spawnInterval: 33
+  spawnDistance: 2
+  verticalPadding: 1
+  asteroidLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  checkRadius: 1.5
+  maxSpawnAttempts: 20
+--- !u!4 &679965157
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 679965155}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -182,7 +236,7 @@ GameObject:
   - component: {fileID: 727683313}
   - component: {fileID: 727683314}
   - component: {fileID: 727683315}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spaceship
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -434,6 +488,8 @@ MonoBehaviour:
   heart1: {fileID: 2100000002}
   heart2: {fileID: 2100000102}
   heart3: {fileID: 2100000202}
+  shipSprite: {fileID: 0}
+  ghostAlpha: 0.4
 --- !u!1 &740271764
 GameObject:
   m_ObjectHideFlags: 0
@@ -557,7 +613,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoinSpawner
   coinPrefab: {fileID: 6098778023899223253, guid: 349df70954c45fe409df12f734fc14eb, type: 3}
   mainCamera: {fileID: 740271766}
-  spawnInterval: 10
+  spawnInterval: 13
   spawnDistance: 2
   verticalPadding: 1
   asteroidLayer:
@@ -1112,7 +1168,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExtraEnergySpawner
   extraEnergyPrefab: {fileID: 1439427111706750446, guid: b5e897c4f1de2bb468146188f8a154f9, type: 3}
   mainCamera: {fileID: 740271766}
-  spawnInterval: 20
+  spawnInterval: 23
   spawnDistance: 2
   verticalPadding: 1
   asteroidLayer:
@@ -1362,6 +1418,60 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &1651426912
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1651426914}
+  - component: {fileID: 1651426913}
+  m_Layer: 0
+  m_Name: GhostSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1651426913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651426912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5c2dda0dda7d2044af4ff464c33e177, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostSpawner
+  ghostPrefab: {fileID: 6098778023899223253, guid: b247c9512ab67af49a3823189fab7e23, type: 3}
+  mainCamera: {fileID: 740271766}
+  spawnInterval: 27
+  spawnDistance: 2
+  verticalPadding: 1
+  asteroidLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  checkRadius: 1.5
+  maxSpawnAttempts: 20
+--- !u!4 &1651426914
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651426912}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1763604446
 GameObject:
   m_ObjectHideFlags: 0
@@ -1861,3 +1971,5 @@ SceneRoots:
   - {fileID: 803573977}
   - {fileID: 858490547}
   - {fileID: 793269263}
+  - {fileID: 1651426914}
+  - {fileID: 679965157}
