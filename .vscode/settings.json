@@ -67,6 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Floppy-Bear.slnx",
+    "dotnet.defaultSolution": "Floppy Bear.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
 }

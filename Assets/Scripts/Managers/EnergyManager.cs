@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class EnergyManager : MonoBehaviour
 {
+   [SerializeField] private GameOverManager gameOverManager;
+
    [Header("Energy Settings")]
    [SerializeField] private float maxEnergy = 100f;
    [SerializeField] private float currentEnergy = 100f;
@@ -12,6 +14,7 @@ public class EnergyManager : MonoBehaviour
    [Header("UI")]
    [SerializeField] private Slider energyBar;
 
+
    private void Start()
     {
         currentEnergy = maxEnergy;
@@ -19,6 +22,10 @@ public class EnergyManager : MonoBehaviour
 
     public void AddEnergy(float amount)
     {
+        if(gameOverManager != null)
+        {
+            gameOverManager.ShowGameOver();
+        }
         currentEnergy += amount;
         currentEnergy = Mathf.Clamp(currentEnergy, 0f, maxEnergy);
     }

@@ -1,6 +1,5 @@
-using System.Runtime.InteropServices;
-using TMPro;
 using UnityEngine;
+using TMPro;
 
 public class ScoreManager : MonoBehaviour
 {
@@ -21,6 +20,8 @@ public class ScoreManager : MonoBehaviour
 
     public int Score => Mathf.FloorToInt(score);
 
+    public int HighScore => highScore;
+
     private void Awake()
     {
         Instance = this;
@@ -40,7 +41,7 @@ public class ScoreManager : MonoBehaviour
         UpdateScoreDisplay();
     }
     
-    private void EndRun()
+    public void EndRun()
     {
         if(runEnded) return;
         runEnded = true;
