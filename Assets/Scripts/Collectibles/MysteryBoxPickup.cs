@@ -28,12 +28,18 @@ public class MysteryBoxPickup : MonoBehaviour
         if(roll < heartWeight)
         {
             health.AddHeart(1);
-            Debug.Log("Mystery box: +1 heart");
+            if(NotificationManager.Instance != null)
+            {
+                NotificationManager.Instance?.Show("Mystery box: +1 heart");
+            }
         }
         else if (roll < heartWeight + ghostWeight)
         {
             health.ActivateGhost(ghostDuration);
-            Debug.Log("Mystery box: Ghost Mode");
+            if(NotificationManager.Instance != null)
+            {
+                NotificationManager.Instance?.Show("Mystery box: Ghost Mode");
+            }
         }
         else if(roll < heartWeight + ghostWeight + bonusPointsWeight)
         {
@@ -41,12 +47,18 @@ public class MysteryBoxPickup : MonoBehaviour
             {
                 ScoreManager.Instance.AddScore(bonusPoints);
             }
-            Debug.Log("Mystery box: bonus points");
+            if(NotificationManager.Instance != null)
+            {
+                NotificationManager.Instance?.Show("Mystery box: Bonus Points");
+            }
         }
         else
         {
             health.TakeDamage(badDamage);
-            Debug.Log("Mystery box: ouch");
+            if(NotificationManager.Instance != null)
+            {
+                NotificationManager.Instance?.Show("Mystery box: Ouch");
+            }
         }
 
         Destroy(gameObject);

@@ -12,6 +12,11 @@ public class GhostPickup : MonoBehaviour
         if(health != null)
         {
             health.ActivateGhost(duration);
+
+            if(NotificationManager.Instance != null)
+            {
+                NotificationManager.Instance.Show("Ghost Mode!", Color.cyan);
+            }
             Destroy(gameObject);
         }
     }
