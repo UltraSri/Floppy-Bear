@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 5401850132442485220}
   - component: {fileID: 717853398355557983}
   - component: {fileID: 4716529736787045459}
-  - component: {fileID: -8441229843393025008}
-  - component: {fileID: 1648876729734061119}
+  - component: {fileID: -2756549013640479917}
+  - component: {fileID: -8469113128361807260}
   m_Layer: 0
   m_Name: MysteryBoxCollectible
   m_TagString: Untagged
@@ -159,7 +159,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &-8441229843393025008
+--- !u!114 &-2756549013640479917
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -168,21 +168,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 6098778023899223253}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3de5a0e224cff8a43920b07c39bcff56, type: 3}
+  m_Script: {fileID: 11500000, guid: 82a256833c6d39f498032cdca50ef53c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GhostPickup
-  duration: 5
---- !u!114 &1648876729734061119
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6098778023899223253}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 39a8cf98b035042419200af62f3e379e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GhostMovement
+  m_EditorClassIdentifier: Assembly-CSharp::MysteryBoxMovement
   speed: 4
   destroyX: -15
+--- !u!114 &-8469113128361807260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6098778023899223253}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80b9e8e79e51804a8ba2860b91e9114, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MysteryBoxPickup
+  heartWeight: 2
+  ghostWeight: 3
+  bonusPointsWeight: 4
+  badWeight: 2
+  ghostDuration: 5
+  bonusPoints: 200
+  badDamage: 1

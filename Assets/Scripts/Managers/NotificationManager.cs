@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using TMPro;
+using System.Threading;
 
 public class NotificationManager : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class NotificationManager : MonoBehaviour
     [SerializeField] private float holdTime = 1f;
     [SerializeField] private float fadeTime = 0.5f;
     [SerializeField] private float floatDistance = 40f;
+    [SerializeField] private TextMeshProUGUI timerText;
 
     private Coroutine routine;
     private Vector2 startPosition;
@@ -17,6 +19,11 @@ public class NotificationManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+
+        if(timerText != null)
+        {
+            timerText.gameObject.SetActive(false);
+        }
 
         if(messageText != null)
         {
@@ -77,5 +84,25 @@ public class NotificationManager : MonoBehaviour
         Color c = messageText.color;
         c.a = alpha;
         messageText.color = c;
+    }
+
+    public void ShowTimer(string label, float secondsLeft, Color color)
+    {
+        if(timerText == null) return;
+
+        if(!timerText.gameObject.activeSelf)
+        {
+            timerText.gameObject.SetActive(true);
+        }
+
+        timerText.color = color;
+        timerText.text = label + ": " + secondsLeft.ToString("0.0") + "s";
+    }
+
+    public void HideTimer()
+    {
+        if(timerText == null) return;
+
+        timerText.gameObject.SetActive(false);
     }
 }

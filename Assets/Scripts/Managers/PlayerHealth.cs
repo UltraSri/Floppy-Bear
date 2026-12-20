@@ -131,12 +131,24 @@ public class PlayerHealth : MonoBehaviour
     }
 
     bool layersValid = playerLayer >= 0 && asteroidLayer >= 0;
-    if (layersValid)
-    {
-        Physics2D.IgnoreLayerCollision(playerLayer, asteroidLayer, true);
-    }
 
-    yield return new WaitForSeconds(duration);
+    if(layersValid)
+        {
+            Physics2D.IgnoreLayerCollision(playerLayer, asteroidLayer, true);
+        }
+
+        float remaining = duration;
+
+        while (remaining > 0f)
+        {
+            if(NotificationManager.Instance != null)
+            {
+                NotificationManager.Instance.ShowTimer("Ghost", remaining, Color.cyan);
+            }
+
+            remaining -= Time.deltaTime;
+            yield return null;
+        }
 
     isGhost = false;
 
@@ -149,6 +161,11 @@ public class PlayerHealth : MonoBehaviour
     {
         shipSprite.color = originalColor;
     }
+
+    if(NotificationManager.Instance != null)
+        {
+            NotificationManager.Instance.HideTimer();
+        }
 
     ghostRoutine = null;
 }

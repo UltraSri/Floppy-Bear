@@ -30,7 +30,7 @@ public class MysteryBoxPickup : MonoBehaviour
             health.AddHeart(1);
             if(NotificationManager.Instance != null)
             {
-                NotificationManager.Instance?.Show("Mystery box: +1 heart");
+                NotificationManager.Instance?.Show("Mystery Box: +1 heart", Color.red);
             }
         }
         else if (roll < heartWeight + ghostWeight)
@@ -38,7 +38,7 @@ public class MysteryBoxPickup : MonoBehaviour
             health.ActivateGhost(ghostDuration);
             if(NotificationManager.Instance != null)
             {
-                NotificationManager.Instance?.Show("Mystery box: Ghost Mode");
+                NotificationManager.Instance?.Show("Mystery Box: Ghost Mode", Color.mediumPurple);
             }
         }
         else if(roll < heartWeight + ghostWeight + bonusPointsWeight)
@@ -49,7 +49,7 @@ public class MysteryBoxPickup : MonoBehaviour
             }
             if(NotificationManager.Instance != null)
             {
-                NotificationManager.Instance?.Show("Mystery box: Bonus Points");
+                NotificationManager.Instance?.Show("Mystery Box: Bonus Points", Color.yellow);
             }
         }
         else
@@ -57,7 +57,7 @@ public class MysteryBoxPickup : MonoBehaviour
             health.TakeDamage(badDamage);
             if(NotificationManager.Instance != null)
             {
-                NotificationManager.Instance?.Show("Mystery box: Ouch");
+                NotificationManager.Instance?.Show("Mystery Box: Ouch", Color.darkOliveGreen);
             }
         }
 
