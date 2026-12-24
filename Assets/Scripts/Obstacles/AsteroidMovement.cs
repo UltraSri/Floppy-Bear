@@ -11,7 +11,7 @@ public class AsteroidMovement : MonoBehaviour
     {
         float currentSpeed = speed * difficultyManager.SpeedMultiplier;
 
-        transform.position += Vector3.left * speed * Time.deltaTime;
+        transform.position += Vector3.left * currentSpeed * Time.deltaTime;
 
         if(transform.position.x < destroyX)
          {

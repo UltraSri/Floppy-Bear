@@ -2666,8 +2666,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bcfe2798b14cda4f8d1aea01f41d22b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DifficultyManager
-  speedIncreaseRate: 0.04
-  maximumSpeedMultiplier: 3
+  speedIncreaseRate: 0.125
+  maximumSpeedMultiplier: 5
 --- !u!1 &1818517897
 GameObject:
   m_ObjectHideFlags: 0
