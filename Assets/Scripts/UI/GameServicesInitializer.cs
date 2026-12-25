@@ -1,16 +1,33 @@
 using UnityEngine;
+using Unity.Services.Core;
+using Unity.Services.Authentication;
+using System.Threading.Tasks;
+using UnityEngine.Rendering;
 
 public class GameServicesInitializer : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private async void Start()
     {
-        
+        await InitializeServices();
     }
 
-    // Update is called once per frame
-    void Update()
+    private async Task InitializeServices()
     {
-        
+        try
+        {
+            await UnityServices.InitializeAsync();
+            
+            if(!AuthenticationService.Instance.IsSignedIn)
+            {
+                await AuthenticationService.Instance.SignInAnonymouslyAsync();
+            }
+
+            Debug.Log("Player signed in succesfully!");
+        }
+
+        catch(System.Exception e)
+        {
+            Debug.LogError(e);
+        }
     }
 }

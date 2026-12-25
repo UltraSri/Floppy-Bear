@@ -10,6 +10,7 @@ public class GameOverManager : MonoBehaviour
 {
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private LeaderboardManager leaderboardManager;
     [SerializeField] private TextMeshProUGUI finalScoreText;
     [SerializeField] private TextMeshProUGUI bestScoreText;
 
@@ -43,7 +44,12 @@ public class GameOverManager : MonoBehaviour
         if(ScoreManager.Instance != null)
         {
             ScoreManager.Instance.EndRun();
-
+            
+            if(leaderboardManager != null)
+            {
+               leaderboardManager.SubmitScore(ScoreManager.Instance.Score); 
+            }
+            
             if(finalScoreText != null)
             finalScoreText.text = "Score: " + ScoreManager.Instance.Score;
 
@@ -63,5 +69,11 @@ public class GameOverManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void OpenLeaderboard()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Leaderboard");
     }
 }
