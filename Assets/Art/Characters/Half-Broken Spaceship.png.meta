@@ -108,12 +108,12 @@ TextureImporter:
       name: Spaceship 1_0
       rect:
         serializedVersion: 2
-        x: 156
-        y: 293
-        width: 136
-        height: 52
+        x: 284
+        y: 184
+        width: 326
+        height: 228
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -135,7 +135,7 @@ TextureImporter:
         width: 327
         height: 228
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -152,7 +152,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 0414cb3f42439b045a68f51a15faa3e5
     internalID: 0
     vertices: []
     indices: 

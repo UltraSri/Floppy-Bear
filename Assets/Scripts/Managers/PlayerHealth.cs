@@ -15,6 +15,11 @@ public class PlayerHealth : MonoBehaviour
     private int currentHearts;
 
     [SerializeField] private SpriteRenderer shipSprite;
+
+    [Header("Ship Damage")]
+    [SerializeField] private GameObject firstDent;
+    [SerializeField] private GameObject secondDent;
+    [SerializeField] private ParticleSystem explosionPrefab;
     [SerializeField, Range(0.1f, 1f)] private float ghostAlpha = 0.4f;
 
     private bool isGhost;
@@ -41,6 +46,7 @@ public class PlayerHealth : MonoBehaviour
         }
         ValidateHeartImages();
         UpdateHeartDisplay();
+        UpdateDamageVisuals();
     }
 
     public void TakeDamage(int amount)
@@ -63,6 +69,15 @@ public class PlayerHealth : MonoBehaviour
 
         currentHearts = Mathf.Max(0, currentHearts - amount);
         UpdateHeartDisplay();
+
+        if(IsDead)
+        {
+            Explode();
+        }
+        else
+        {
+            UpdateDamageVisuals();
+        }
     }
 
     private void UpdateHeartDisplay()
@@ -102,11 +117,23 @@ public class PlayerHealth : MonoBehaviour
 
     public void AddHeart(int amount)
     {
-        if(amount<= 0 || !IsAlive) return;
-        
-        currentHearts = Mathf.Min(currentHearts + amount, maxHearts);
-        UpdateHeartDisplay();
-        Debug.Log("Hearts: " + currentHearts);
+       if(amount < 0 || IsAlive) return;
+
+       int availableHearts = maxHearts = currentHearts;
+       int heartsToRestore = Mathf.Min(amount, availableHearts);
+       int excessHearts = amount - heartsToRestore;
+
+       currentHearts += heartsToRestore;
+
+       UpdateHeartDisplay();
+       UpdateDamageVisuals();
+
+       if(excessHearts > 0 && ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.AddScore(excessHearts * 50);
+        }
+
+        Debug.Log()
     }
 
     public void ActivateGhost(float duration)
@@ -179,4 +206,46 @@ public class PlayerHealth : MonoBehaviour
     }
 
     public bool IsDead => currentHearts <= 0;
+
+    private void UpdateDamageVisuals()
+    {
+        int heartsLost = maxHearts - currentHearts;
+
+        if(firstDent != null)
+        {
+            firstDent.SetActive(heartsLost >= 1 && IsAlive);
+        }
+
+        if(secondDent != null)
+        {
+            secondDent.SetActive(heartsLost >= 2 && IsAlive);
+        }
+    }
+
+    private void Explode()
+{
+    Vector3 explosionPosition = shipSprite != null
+        ? shipSprite.transform.position
+        : transform.position;
+
+    if (explosionPrefab != null)
+    {
+        ParticleSystem explosion = Instantiate(
+            explosionPrefab,
+            explosionPosition,
+            Quaternion.identity
+        );
+
+        explosion.Play();
+    }
+
+    if (shipSprite != null)
+        shipSprite.enabled = false;
+
+    if (firstDent != null)
+        firstDent.SetActive(false);
+
+    if (secondDent != null)
+        secondDent.SetActive(false);
+}
 }
