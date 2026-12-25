@@ -48,7 +48,10 @@ public class LeaderboardManager : MonoBehaviour
 
     private void Start()
     {
-        LoadLeaderboard();
+        if(content != null && entryPrefab != null)
+        {
+            LoadLeaderboard();
+        }
     }
 
     public async void LoadLeaderboard()

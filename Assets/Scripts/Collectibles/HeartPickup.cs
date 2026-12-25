@@ -17,11 +17,6 @@ public class HeartPickup : MonoBehaviour
         {
             health.AddHeart(healAmount);
             
-            if(NotificationManager.Instance != null)
-            {
-                NotificationManager.Instance.Show("+1 heart", Color.red);
-            }
-            
             Destroy(gameObject);
         }
     }

@@ -116,25 +116,33 @@ public class PlayerHealth : MonoBehaviour
     }
 
     public void AddHeart(int amount)
+{
+    if (amount <= 0 || !IsAlive) return;
+
+    int previousHearts = currentHearts;
+    currentHearts = Mathf.Min(currentHearts + amount, maxHearts);
+
+    int excessHearts = amount - (currentHearts - previousHearts);
+
+    UpdateHeartDisplay();
+    UpdateDamageVisuals();
+
+    if (excessHearts > 0)
     {
-       if(amount < 0 || IsAlive) return;
+        int bonusPoints = excessHearts * 50;
 
-       int availableHearts = maxHearts = currentHearts;
-       int heartsToRestore = Mathf.Min(amount, availableHearts);
-       int excessHearts = amount - heartsToRestore;
+        if (ScoreManager.Instance != null)
+            ScoreManager.Instance.AddScore(bonusPoints);
 
-       currentHearts += heartsToRestore;
-
-       UpdateHeartDisplay();
-       UpdateDamageVisuals();
-
-       if(excessHearts > 0 && ScoreManager.Instance != null)
-        {
-            ScoreManager.Instance.AddScore(excessHearts * 50);
-        }
-
-        Debug.Log()
+        if (NotificationManager.Instance != null)
+            NotificationManager.Instance.Show("+" + bonusPoints + " points", Color.yellow);
     }
+        else
+        {
+            if(NotificationManager.Instance!= null)
+            NotificationManager.Instance.Show("+1 heart", Color.red);
+        }
+}
 
     public void ActivateGhost(float duration)
     {
