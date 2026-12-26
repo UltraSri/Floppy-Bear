@@ -13,6 +13,11 @@ public class CoinPickup : MonoBehaviour
             ScoreManager.Instance.AddScore(points);
         }
 
+        if(StarCreditManager.Instance != null)
+        {
+            StarCreditManager.Instance.AddStarCredits(1);
+        }
+
         if(NotificationManager.Instance != null)
         {
             NotificationManager.Instance.Show("+" + points, Color.yellow);

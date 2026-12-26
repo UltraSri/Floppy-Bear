@@ -90,7 +90,7 @@ public class LeaderboardManager : MonoBehaviour
                 string playerName = string.IsNullOrEmpty(entry.PlayerName)
                 ? "Pilot " + entry.PlayerId.Substring(0,Mathf.Min(6, entry.PlayerId.Length)) : entry.PlayerName;
 
-                row.text = "#" + entry.Rank + "     " + playerName + "               " + entry.Score.ToString("0");
+                row.text = "#" + (entry.Rank + 1) + "     " + playerName + "               " + entry.Score.ToString("0");
             }
 
             if(statusText != null)
